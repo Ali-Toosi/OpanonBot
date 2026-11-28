@@ -22,9 +22,9 @@ jobs:
     steps:
 
       - name: Checkout Code Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.10"
           cache: "pip"
@@ -40,12 +40,12 @@ jobs:
     steps:
 
       - name: Checkout Code Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Prepare env vars
         run: echo '${{ secrets.ENV_LOCAL }}' | base64 -d > src/.env.local
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.10"
           cache: "pip"
@@ -63,10 +63,10 @@ jobs:
     if: ${{ !contains(github.event.head_commit.message, '#skip-deploy') && github.ref == 'refs/heads/main' }}
     steps:
       - name: Git clone the repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: configure aws credentials
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v5
         with:
           role-to-assume: arn:aws:iam::256842052552:role/chalice-project-deploy
           aws-region: ap-southeast-2
@@ -76,7 +76,7 @@ jobs:
           echo '${{ secrets.ENV_PROD }}' | base64 -d > src/.env.prod &&
           echo '${{ secrets.ENV_LOCAL }}' | base64 -d > src/.env.local
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.10"
           cache: "pip"
